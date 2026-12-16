@@ -1,0 +1,8 @@
+data/*
+!data/.gitkeep
+__pycache__/
+.venv/
+.pytest_cache/
+# trained models / fitted pipelines are regenerated, not committed or zipped
+artifacts/*
+!artifacts/.gitkeep

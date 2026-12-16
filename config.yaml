@@ -1,0 +1,28 @@
+# Central settings for the whole project. All commands read this file.
+seed: 42
+data_path: data/H2.csv
+
+split:
+  test_start: "2017-05-01"     # arrivals from this date on = final test set (used once)
+  cv_splits: 5                 # TimeSeriesSplit folds on the training period
+  cv_val_fraction: 0.10        # each validation fold = 10% of the training rows
+
+tuning:
+  n_iter: 12                   # RandomizedSearchCV candidates per model
+  regression_metric: neg_root_mean_squared_error   # higher is better (= lower RMSE)
+  classification_metric: average_precision         # PR-AUC
+
+pca:
+  variance_to_keep: 0.95       # number of components = first k reaching 95% variance
+
+clustering:
+  eval_sample: 10000           # fixed random sample for Silhouette, Agglomerative and DBSCAN
+  k_range: [2, 10]
+  min_cluster_share: 0.01      # configurations with a cluster < 1% of points are rejected
+  max_noise_share: 0.10        # DBSCAN configurations with > 10% noise are rejected
+
+paths:
+  artifacts: artifacts
+  tables: outputs/tables
+  figures: outputs/figures
+  tuning: outputs/tuning
