@@ -1,0 +1,24 @@
+{
+  "task": "classification",
+  "model": "naive_bayes",
+  "model_name": "Gaussian Naive Bayes",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "PR_AUC (maximize)",
+  "n_candidates": 12,
+  "search_space": {
+    "var_smoothing": "loguniform(0.0, 0.1)"
+  },
+  "best_params": {
+    "var_smoothing": 0.028698379250004822
+  },
+  "best_cv_scores": {
+    "Accuracy": 0.6960762857589495,
+    "Precision": 0.6752015532583832,
+    "Recall": 0.5733407409551882,
+    "F1": 0.6090549602150858,
+    "ROC_AUC": 0.7681571942337366,
+    "PR_AUC": 0.7511755501782401
+  },
+  "search_time_s": 5.1
+}

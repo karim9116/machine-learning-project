@@ -1,0 +1,29 @@
+{
+  "task": "classification",
+  "model": "logistic_regression",
+  "model_name": "Logistic Regression",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "PR_AUC (maximize)",
+  "n_candidates": 12,
+  "search_space": {
+    "C": "loguniform(0.001, 100.0)",
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "best_params": {
+    "C": 0.16949768237884735,
+    "class_weight": null
+  },
+  "best_cv_scores": {
+    "Accuracy": 0.7817101766453025,
+    "Precision": 0.8440613690739646,
+    "Recall": 0.5989971090796528,
+    "F1": 0.6907599909302211,
+    "ROC_AUC": 0.8387695707403644,
+    "PR_AUC": 0.8356644964745078
+  },
+  "search_time_s": 13.9
+}

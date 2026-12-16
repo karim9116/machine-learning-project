@@ -1,0 +1,45 @@
+{
+  "task": "regression",
+  "model": "random_forest",
+  "model_name": "Random Forest",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "RMSE (minimize)",
+  "n_candidates": 12,
+  "search_space": {
+    "n_estimators": [
+      100,
+      200,
+      300
+    ],
+    "max_depth": [
+      null,
+      10,
+      20,
+      30
+    ],
+    "min_samples_leaf": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "max_features": [
+      1.0,
+      0.5,
+      "sqrt"
+    ]
+  },
+  "best_params": {
+    "n_estimators": 100,
+    "min_samples_leaf": 1,
+    "max_features": "sqrt",
+    "max_depth": 30
+  },
+  "best_cv_scores": {
+    "MAE": 15.351043612980323,
+    "RMSE": 22.14579091914376,
+    "R2": 0.5990937089681643
+  },
+  "search_time_s": 255.7
+}

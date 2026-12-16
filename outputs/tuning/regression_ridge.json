@@ -1,0 +1,21 @@
+{
+  "task": "regression",
+  "model": "ridge",
+  "model_name": "Ridge Regression",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "RMSE (minimize)",
+  "n_candidates": 12,
+  "search_space": {
+    "alpha": "loguniform(0.001, 1000.0)"
+  },
+  "best_params": {
+    "alpha": 17.718847354806815
+  },
+  "best_cv_scores": {
+    "MAE": 16.119032678153435,
+    "RMSE": 22.636594090738093,
+    "R2": 0.5708025784006427
+  },
+  "search_time_s": 5.2
+}

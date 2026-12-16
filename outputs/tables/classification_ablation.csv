@@ -1,0 +1,4 @@
+dropped feature,PR_AUC,ROC_AUC
+none (all features),0.8452,0.854
+DepositType,0.8122,0.8349
+ADR,0.8445,0.8537

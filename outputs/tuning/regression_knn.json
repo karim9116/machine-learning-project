@@ -1,0 +1,26 @@
+{
+  "task": "regression",
+  "model": "knn",
+  "model_name": "K-Nearest Neighbors",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "RMSE (minimize)",
+  "n_candidates": 12,
+  "search_space": {
+    "n_neighbors": "randint(5, 61)",
+    "weights": [
+      "uniform",
+      "distance"
+    ]
+  },
+  "best_params": {
+    "n_neighbors": 48,
+    "weights": "distance"
+  },
+  "best_cv_scores": {
+    "MAE": 19.863273417016508,
+    "RMSE": 27.838563850169038,
+    "R2": 0.3358564837854015
+  },
+  "search_time_s": 28.5
+}

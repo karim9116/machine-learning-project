@@ -1,0 +1,11 @@
+Model,Config,CV_MAE,CV_RMSE,CV_R2,Test_MAE,Test_RMSE,Test_R2,Fit_time_s,Params,Selected
+Dummy (mean),baseline,27.5217,37.9482,-0.1628,38.479,52.0559,-0.6266,0.1851,defaults,False
+Linear Regression,baseline,16.4103,22.8647,0.5598,18.2404,25.2355,0.6177,0.396,defaults,False
+Ridge Regression,baseline,16.258,22.7319,0.5659,18.2636,25.2859,0.6162,0.2427,defaults,False
+Ridge Regression,tuned,16.119,22.6366,0.5708,18.3001,25.4073,0.6125,0.3969,"{""alpha"": 17.718847354806815}",False
+K-Nearest Neighbors,baseline,20.1253,28.3156,0.3034,24.996,34.5338,0.2842,0.1899,defaults,False
+K-Nearest Neighbors,tuned,19.8633,27.8386,0.3359,25.484,34.883,0.2696,0.1989,"{""n_neighbors"": 48, ""weights"": ""distance""}",False
+Random Forest,baseline,16.8867,24.6604,0.4946,18.6261,25.8571,0.5987,8.7999,defaults,False
+Random Forest,tuned,15.351,22.1458,0.5991,21.3989,28.8669,0.4998,1.6077,"{""n_estimators"": 100, ""min_samples_leaf"": 1, ""max_features"": ""sqrt"", ""max_depth"": 30}",False
+XGBoost,baseline,15.8206,21.9801,0.5937,17.7831,24.494,0.6399,0.5175,defaults,False
+XGBoost,tuned,14.8687,20.9951,0.6384,17.1335,23.638,0.6646,1.8824,"{""colsample_bytree"": 0.5704621124873813, ""learning_rate"": 0.17558477392891916, ""max_depth"": 3, ""min_child_weight"": 9, ""n_estimators"": 720, ""reg_lambda"": 3.5033984911586877, ""subsample"": 0.679486272613669}",True

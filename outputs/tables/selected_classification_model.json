@@ -1,0 +1,89 @@
+{
+  "task": "classification",
+  "target": "IsCanceled",
+  "model": "random_forest",
+  "model_name": "Random Forest",
+  "config": "tuned",
+  "params": {
+    "n_estimators": 100,
+    "min_samples_leaf": 2,
+    "max_features": 0.3,
+    "max_depth": 10,
+    "class_weight": "balanced"
+  },
+  "selection_rule": "best CV PR_AUC on the training period (highest)",
+  "cv_scores": {
+    "Accuracy": 0.7897764577145537,
+    "Precision": 0.8619265664161112,
+    "Recall": 0.5969592935270421,
+    "F1": 0.6997030286463131,
+    "ROC_AUC": 0.854046770073657,
+    "PR_AUC": 0.8452478379482535
+  },
+  "test_scores": {
+    "Accuracy": 0.7554473043249292,
+    "Precision": 0.7921086126431905,
+    "Recall": 0.5772144071726697,
+    "F1": 0.6677993382813199,
+    "ROC_AUC": 0.8317532873075828,
+    "PR_AUC": 0.817050766641587
+  },
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "TotalNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "TotalGuests",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "DaysInWaitingList",
+    "TotalOfSpecialRequests",
+    "ADR",
+    "ArrivalDateMonth",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "Agent",
+    "Company"
+  ],
+  "train_period": "2015-07-01 to 2017-04-30",
+  "test_period": "2017-05-01 to 2017-08-31",
+  "n_train": 63971,
+  "n_test": 15191,
+  "seed": 42,
+  "threshold": 0.36,
+  "threshold_rule": "maximize F1 on out-of-fold CV probabilities (training period only)",
+  "cv_f1_at_threshold": 0.7272447842624966,
+  "test_scores_at_threshold": {
+    "Accuracy": 0.7180567441248108,
+    "Precision": 0.6313701923076923,
+    "Recall": 0.8120265883444118,
+    "F1": 0.7103928595577794,
+    "ROC_AUC": 0.8317532873075828,
+    "PR_AUC": 0.817050766641587
+  },
+  "ablation": {
+    "none (all features)": {
+      "PR_AUC": 0.8452478379482535,
+      "ROC_AUC": 0.854046770073657
+    },
+    "DepositType": {
+      "PR_AUC": 0.8122016271642514,
+      "ROC_AUC": 0.8349058179964505
+    },
+    "ADR": {
+      "PR_AUC": 0.8445340294267847,
+      "ROC_AUC": 0.8536643508900827
+    }
+  }
+}

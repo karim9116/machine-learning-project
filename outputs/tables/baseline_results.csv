@@ -1,0 +1,7 @@
+Model,MAE,RMSE,R2,cv_time_s
+Dummy (mean),27.5217,37.9482,-0.1628,0.7861
+Linear Regression,16.4103,22.8647,0.5598,1.4295
+Ridge Regression,16.258,22.7319,0.5659,0.8958
+K-Nearest Neighbors,20.1253,28.3156,0.3034,2.8011
+Random Forest,16.8867,24.6604,0.4946,27.3346
+XGBoost,15.8206,21.9801,0.5937,2.1686

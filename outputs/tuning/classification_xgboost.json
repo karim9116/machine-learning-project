@@ -1,0 +1,41 @@
+{
+  "task": "classification",
+  "model": "xgboost",
+  "model_name": "XGBoost",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "PR_AUC (maximize)",
+  "n_candidates": 12,
+  "search_space": {
+    "n_estimators": "randint(200, 801)",
+    "learning_rate": "loguniform(0.02, 0.3)",
+    "max_depth": "randint(3, 11)",
+    "min_child_weight": "randint(1, 11)",
+    "subsample": "uniform(0.6, 0.4)",
+    "colsample_bytree": "uniform(0.5, 0.5)",
+    "reg_lambda": "loguniform(0.1, 10)",
+    "scale_pos_weight": [
+      1.0,
+      1.4
+    ]
+  },
+  "best_params": {
+    "colsample_bytree": 0.9692763545078751,
+    "learning_rate": 0.020042223247282085,
+    "max_depth": 6,
+    "min_child_weight": 5,
+    "n_estimators": 360,
+    "reg_lambda": 0.4059611610484306,
+    "scale_pos_weight": 1.4,
+    "subsample": 0.6028265220878869
+  },
+  "best_cv_scores": {
+    "Accuracy": 0.7991558543067062,
+    "Precision": 0.846171078777752,
+    "Recall": 0.6383903561355457,
+    "F1": 0.7233840093464918,
+    "ROC_AUC": 0.8523294942569277,
+    "PR_AUC": 0.8447773648350398
+  },
+  "search_time_s": 65.7
+}

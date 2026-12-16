@@ -1,0 +1,13 @@
+Task,Model,Config,Features,MAE,RMSE,R2,cv_time_s,Accuracy,Precision,Recall,F1,ROC_AUC,PR_AUC
+regression,Ridge Regression,tuned,Original,16.119,22.6366,0.5708,0.9266,,,,,,
+regression,Ridge Regression,tuned,PCA (27 comps),23.6075,30.931,0.1528,0.8898,,,,,,
+regression,XGBoost,tuned,Original,14.8687,20.9951,0.6384,5.6125,,,,,,
+regression,XGBoost,tuned,PCA (27 comps),18.4486,25.9628,0.44,4.5909,,,,,,
+classification,Logistic Regression,tuned,Original,,,,8.5195,0.7817,0.8441,0.599,0.6908,0.8388,0.8357
+classification,Logistic Regression,tuned,PCA (28 comps),,,,2.608,0.7786,0.8071,0.6245,0.6983,0.8294,0.8266
+classification,Random Forest,tuned,Original,,,,7.2702,0.7898,0.8619,0.597,0.6997,0.854,0.8452
+classification,Random Forest,tuned,PCA (28 comps),,,,19.9238,0.7776,0.8008,0.6235,0.6968,0.8221,0.8092
+classification,Logistic Regression,tuned,LDA (1 comp),,,,2.8118,0.7747,0.8182,0.6039,0.6847,0.832,0.8291
+classification,Gaussian Naive Bayes,tuned,LDA (1 comp),,,,2.4878,0.7719,0.8588,0.5487,0.6597,0.8256,0.8208
+classification,Gaussian Naive Bayes,tuned,Original,,,,1.1845,0.6961,0.6752,0.5733,0.6091,0.7682,0.7512
+classification,Gaussian Naive Bayes,tuned,PCA (28 comps),,,,1.1003,0.6766,0.5943,0.7339,0.6507,0.777,0.7675

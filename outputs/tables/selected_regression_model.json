@@ -1,0 +1,59 @@
+{
+  "task": "regression",
+  "target": "ADR",
+  "model": "xgboost",
+  "model_name": "XGBoost",
+  "config": "tuned",
+  "params": {
+    "colsample_bytree": 0.5704621124873813,
+    "learning_rate": 0.17558477392891916,
+    "max_depth": 3,
+    "min_child_weight": 9,
+    "n_estimators": 720,
+    "reg_lambda": 3.5033984911586877,
+    "subsample": 0.679486272613669
+  },
+  "selection_rule": "best CV RMSE on the training period (lowest)",
+  "cv_scores": {
+    "MAE": 14.868709373474122,
+    "RMSE": 20.99509048461914,
+    "R2": 0.6384031653404236
+  },
+  "test_scores": {
+    "MAE": 17.133472442626953,
+    "RMSE": 23.637972060744367,
+    "R2": 0.6646106243133545
+  },
+  "features": [
+    "LeadTime",
+    "ArrivalDateYear",
+    "ArrivalDateWeekNumber",
+    "ArrivalDateDayOfMonth",
+    "StaysInWeekendNights",
+    "StaysInWeekNights",
+    "TotalNights",
+    "Adults",
+    "Children",
+    "Babies",
+    "TotalGuests",
+    "IsRepeatedGuest",
+    "PreviousCancellations",
+    "PreviousBookingsNotCanceled",
+    "DaysInWaitingList",
+    "TotalOfSpecialRequests",
+    "ArrivalDateMonth",
+    "Meal",
+    "MarketSegment",
+    "DistributionChannel",
+    "ReservedRoomType",
+    "DepositType",
+    "CustomerType",
+    "Agent",
+    "Company"
+  ],
+  "train_period": "2015-07-01 to 2017-04-30",
+  "test_period": "2017-05-01 to 2017-08-31",
+  "n_train": 63971,
+  "n_test": 15191,
+  "seed": 42
+}

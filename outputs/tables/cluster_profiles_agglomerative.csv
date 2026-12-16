@@ -1,0 +1,3 @@
+Cluster,size,lead_time,nights,adr,adults,kids,special_requests,repeated_guest,MarketSegment,CustomerType,DepositType,share,cancel_rate_post_hoc
+0,152,4.0,1.0,0.0,1.395,0.151,0.678,0.303,Complementary,Transient,No Deposit,0.015,0.178
+1,9848,77.0,3.0,100.0,1.857,0.1,0.54,0.021,Online TA,Transient,No Deposit,0.985,0.42

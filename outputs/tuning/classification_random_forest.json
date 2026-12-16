@@ -1,0 +1,53 @@
+{
+  "task": "classification",
+  "model": "random_forest",
+  "model_name": "Random Forest",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "PR_AUC (maximize)",
+  "n_candidates": 12,
+  "search_space": {
+    "n_estimators": [
+      100,
+      200,
+      300
+    ],
+    "max_depth": [
+      null,
+      10,
+      20,
+      30
+    ],
+    "min_samples_leaf": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "max_features": [
+      "sqrt",
+      0.3,
+      0.5
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "best_params": {
+    "n_estimators": 100,
+    "min_samples_leaf": 2,
+    "max_features": 0.3,
+    "max_depth": 10,
+    "class_weight": "balanced"
+  },
+  "best_cv_scores": {
+    "Accuracy": 0.7897764577145537,
+    "Precision": 0.8619265664161112,
+    "Recall": 0.5969592935270421,
+    "F1": 0.6997030286463131,
+    "ROC_AUC": 0.854046770073657,
+    "PR_AUC": 0.8452478379482535
+  },
+  "search_time_s": 127.5
+}

@@ -1,0 +1,33 @@
+{
+  "task": "regression",
+  "model": "xgboost",
+  "model_name": "XGBoost",
+  "optimizer": "RandomizedSearchCV",
+  "cv": "TimeSeriesSplit(5 folds) on training period only",
+  "optimization_metric": "RMSE (minimize)",
+  "n_candidates": 12,
+  "search_space": {
+    "n_estimators": "randint(200, 801)",
+    "learning_rate": "loguniform(0.02, 0.3)",
+    "max_depth": "randint(3, 11)",
+    "min_child_weight": "randint(1, 11)",
+    "subsample": "uniform(0.6, 0.4)",
+    "colsample_bytree": "uniform(0.5, 0.5)",
+    "reg_lambda": "loguniform(0.1, 10)"
+  },
+  "best_params": {
+    "colsample_bytree": 0.5704621124873813,
+    "learning_rate": 0.17558477392891916,
+    "max_depth": 3,
+    "min_child_weight": 9,
+    "n_estimators": 720,
+    "reg_lambda": 3.5033984911586877,
+    "subsample": 0.679486272613669
+  },
+  "best_cv_scores": {
+    "MAE": 14.868709373474122,
+    "RMSE": 20.99509048461914,
+    "R2": 0.6384031653404236
+  },
+  "search_time_s": 50.9
+}

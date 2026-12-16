@@ -1,0 +1,6 @@
+Model,Accuracy,Precision,Recall,F1,ROC_AUC,PR_AUC,cv_time_s
+Dummy (majority),0.5849,0.0,0.0,0.0,0.5,0.4151,0.8526
+Logistic Regression,0.7811,0.84,0.6007,0.6908,0.8378,0.8351,14.2465
+Gaussian Naive Bayes,0.7038,0.825,0.3622,0.4999,0.7625,0.7284,1.2119
+Random Forest,0.7745,0.8519,0.5614,0.6696,0.8393,0.8243,5.4505
+XGBoost,0.7876,0.8263,0.6249,0.7072,0.8367,0.8319,2.2307
