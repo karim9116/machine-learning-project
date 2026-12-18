@@ -43,6 +43,26 @@ python main.py predict --interactive                            # type the field
 ```
 If ADR is not given, the cancellation model uses the ADR model's estimate.
 
+## Web app (FastAPI)
+The same predictions in a browser or over HTTP. `app.py` is a thin layer over
+`src/inference.py` and the saved `artifacts/`; nothing is retrained.
+```bash
+# artifacts/ must exist first (see Notes): python main.py evaluate --task all && python main.py cluster
+uvicorn app:app --reload
+```
+Then open http://127.0.0.1:8000 for the form, or http://127.0.0.1:8000/docs for the API docs.
+
+| Endpoint | What it does |
+|---|---|
+| `GET /` | HTML form: enter a booking, get ADR, cancellation risk and segment |
+| `POST /predict` | Booking as JSON → the three predictions (missing fields get training defaults) |
+| `GET /schema` | Input fields, defaults and allowed category values |
+| `GET /health` | Whether the artifacts are present |
+
+```bash
+curl -X POST http://127.0.0.1:8000/predict -H "Content-Type: application/json" -d @examples/booking.json
+```
+
 ## Tests
 ```bash
 python -m pytest     # leakage, temporal split, pipeline, clustering-rule and inference checks
@@ -51,6 +71,7 @@ python -m pytest     # leakage, temporal split, pipeline, clustering-rule and in
 ## Project structure
 ```
 main.py                   CLI (all commands above)
+app.py                    FastAPI web app (form at /, POST /predict)
 config.yaml               seed, split dates, CV, tuning budget, PCA variance, clustering rules, paths
 src/config.py             reads config.yaml
 src/data.py               load + clean the data
